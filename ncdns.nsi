@@ -2237,7 +2237,7 @@ Function TrustNcp11Config
   DetailPrint "*** Configuring Firefox to use ncp11"
 
   ClearErrors
-  WriteRegStr HKLM "Software\Policies\Mozilla\Firefox\SecurityDevices" "Namecoin TLS Certificate Trust" "$INSTDIR\bin\ncp11.dll"
+  WriteRegStr HKLM "Software\Policies\Mozilla\Firefox\SecurityDevices" "Namecoin X.509 Certificate Trust" "$INSTDIR\bin\ncp11.dll"
   ${If} ${Errors}
     DetailPrint "Failed to configure Firefox to use ncp11"
     MessageBox "MB_OK|MB_ICONSTOP" "Failed to configure Firefox to use ncp11." /SD IDOK
@@ -2250,7 +2250,7 @@ FunctionEnd
 Function un.TrustNcp11Config
   DetailPrint "*** Removing ncp11 from Firefox"
 
-  DeleteRegValue HKLM "Software\Policies\Mozilla\Firefox\SecurityDevices" "Namecoin TLS Certificate Trust"
+  DeleteRegValue HKLM "Software\Policies\Mozilla\Firefox\SecurityDevices" "Namecoin X.509 Certificate Trust"
 FunctionEnd
 
 #
